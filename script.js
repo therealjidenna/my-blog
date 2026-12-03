@@ -25,13 +25,29 @@ const posts = [
   }
 ];
 
+// EDIT YOUR ABOUT PAGE HERE
+const about = {
+  intro: "Trending Topic is a blog about the things people are talking about right now, explained in a simple and honest way.",
+  author: "Hi, I'm the writer behind Trending Topic. I share what I find interesting, and I hope you enjoy reading it.",
+  contactText: "Contact me",
+  contactLink: "mailto:youremail@example.com"
+};
+
 const BLOG_NAME = "Trending Topic";
 
 const app = document.getElementById("app");
 const back = document.getElementById("back");
 const barTitle = document.getElementById("bar-title");
+const tabHome = document.getElementById("tab-home");
+const tabAbout = document.getElementById("tab-about");
+
+function setTab(name) {
+  tabHome.classList.toggle("active", name === "home");
+  tabAbout.classList.toggle("active", name === "about");
+}
 
 function showList() {
+  setTab("home");
   back.hidden = true;
   barTitle.textContent = BLOG_NAME;
   document.title = BLOG_NAME;
@@ -53,6 +69,7 @@ function showList() {
 function showPost(id) {
   const p = posts.find(x => x.id === id);
   if (!p) return showList();
+  setTab("home");
   back.hidden = false;
   barTitle.textContent = "";
   document.title = p.title + " | " + BLOG_NAME;
@@ -67,8 +84,30 @@ function showPost(id) {
   window.scrollTo(0, 0);
 }
 
+function showAbout() {
+  setTab("about");
+  back.hidden = true;
+  barTitle.textContent = "About";
+  document.title = "About | " + BLOG_NAME;
+  app.innerHTML = `
+    <h1 class="large-title">About</h1>
+    <p class="subtitle">Who we are</p>
+    <div class="about-card">
+      <h3>The blog</h3>
+      <p>${about.intro}</p>
+    </div>
+    <div class="about-card">
+      <h3>The writer</h3>
+      <p>${about.author}</p>
+    </div>
+    <a class="button" href="${about.contactLink}">${about.contactText}</a>
+  `;
+  window.scrollTo(0, 0);
+}
+
 function route() {
   const id = location.hash.replace("#", "");
+  if (id === "about") return showAbout();
   id ? showPost(id) : showList();
 }
 
