@@ -2,21 +2,21 @@
 const posts = [
   {
     id: "welcome",
-    title: "Welcome to my blog",
+    title: "Welcome to Trending Topic",
     tag: "Intro",
-    date: "December 2, 2026",
+    date: "December 3, 2026",
     excerpt: "This is my first post. Here is what this blog is about.",
     content: `
-      <p>Welcome! This is my very first blog post, built entirely on my phone.</p>
+      <p>Welcome to Trending Topic! This is my very first post, built entirely on my phone.</p>
       <h3>What you will find here</h3>
-      <p>Stories, ideas and lessons I learn along the way.</p>
+      <p>The topics people are talking about right now, explained simply.</p>
       <p>Thanks for stopping by.</p>
     `
   },
   {
     id: "second-post",
     title: "My second post",
-    tag: "Life",
+    tag: "Trending",
     date: "December 3, 2026",
     excerpt: "Another example post to show how the list looks.",
     content: `
@@ -25,17 +25,19 @@ const posts = [
   }
 ];
 
+const BLOG_NAME = "Trending Topic";
+
 const app = document.getElementById("app");
 const back = document.getElementById("back");
 const barTitle = document.getElementById("bar-title");
 
 function showList() {
   back.hidden = true;
-  barTitle.textContent = "My Blog";
-  document.title = "My Blog";
+  barTitle.textContent = BLOG_NAME;
+  document.title = BLOG_NAME;
   app.innerHTML = `
-    <h1 class="large-title">My Blog</h1>
-    <p class="subtitle">Latest posts</p>
+    <h1 class="large-title">${BLOG_NAME}</h1>
+    <p class="subtitle">What's trending now</p>
     ${posts.map(p => `
       <article class="card" onclick="location.hash='${p.id}'">
         <span class="tag">${p.tag}</span>
@@ -53,7 +55,7 @@ function showPost(id) {
   if (!p) return showList();
   back.hidden = false;
   barTitle.textContent = "";
-  document.title = p.title + " | My Blog";
+  document.title = p.title + " | " + BLOG_NAME;
   app.innerHTML = `
     <article class="post">
       <span class="tag">${p.tag}</span>
